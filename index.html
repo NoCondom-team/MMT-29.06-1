@@ -1,0 +1,960 @@
+<?php
+if (!isset($rawClick)) {
+	echo 'fucc off!';
+	exit();
+}
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="./bh-movebloc.space_files/intlTelInput.css">
+	<link rel="stylesheet" href="video.css" />
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400 display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/comments.css">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/style.css">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/style_2.css">
+	<link rel="icon" href="product.png" type="image/x-icon" />
+<title>Prosluh</title>
+	<style>
+		.iti {
+			width: 100%;
+		}
+
+		@media screen and (max-width: 500px) {
+			.main_header {
+				font-size: 25px;
+			}
+
+			.tv_icons img {
+				width: 90px;
+			}
+
+			.block_tv p {
+				font-size: 24px;
+
+			}
+		}
+
+		@media screen and (max-width: 360px) {
+			.main_header {
+				font-size: 30px;
+			}
+
+			.tv_icons>img {
+				scale: 0.7;
+			}
+
+		}
+
+		#video {
+			pointer-events: none;
+		}
+
+		.iti {
+			width: 100%;
+		}
+
+		.iti__flag-container {
+			font-size: 18px;
+		}
+
+		.formFb__inputs {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.formFb__inputs label {
+			margin-top: 10px !important;
+		}
+
+		.formFb__inputs input {
+			height: 30px;
+		}
+
+		.lds-roller {
+			display: inline-block;
+			position: relative;
+			width: 200px;
+			height: 200px;
+		}
+
+		.lds-roller div {
+			animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+			transform-origin: 100px 100px;
+		}
+
+		.lds-roller div:after {
+			content: " ";
+			display: block;
+			position: absolute;
+			width: 17.5px;
+			height: 17.5px;
+			border-radius: 50%;
+			background: #ffffff;
+			margin: -8.75px 0 0 -8.75px;
+		}
+
+		.lds-roller div:nth-child(1) {
+			animation-delay: -0.036s;
+		}
+
+		.lds-roller div:nth-child(1):after {
+			top: 157.5px;
+			left: 157.5px;
+		}
+
+		.lds-roller div:nth-child(2) {
+			animation-delay: -0.072s;
+		}
+
+		.lds-roller div:nth-child(2):after {
+			top: 170px;
+			left: 140px;
+		}
+
+		.lds-roller div:nth-child(3) {
+			animation-delay: -0.108s;
+		}
+
+		.lds-roller div:nth-child(3):after {
+			top: 177.5px;
+			left: 120px;
+		}
+
+		.lds-roller div:nth-child(4) {
+			animation-delay: -0.144s;
+		}
+
+		.lds-roller div:nth-child(4):after {
+			top: 180px;
+			left: 100px;
+		}
+
+		.lds-roller div:nth-child(5) {
+			animation-delay: -0.18s;
+		}
+
+		.lds-roller div:nth-child(5):after {
+			top: 177.5px;
+			left: 80px;
+		}
+
+		.lds-roller div:nth-child(6) {
+			animation-delay: -0.216s;
+		}
+
+		.lds-roller div:nth-child(6):after {
+			top: 170px;
+			left: 60px;
+		}
+
+		.lds-roller div:nth-child(7) {
+			animation-delay: -0.252s;
+		}
+
+		.lds-roller div:nth-child(7):after {
+			top: 157.5px;
+			left: 42.5px;
+		}
+
+		.lds-roller div:nth-child(8) {
+			animation-delay: -0.288s;
+		}
+
+		.lds-roller div:nth-child(8):after {
+			top: 140px;
+			left: 30px;
+		}
+
+		@keyframes lds-roller {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+
+		.center-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		.countdown {
+			font-size: 15rem;
+			font-weight: bold;
+			position: relative;
+			height: 1em;
+			color: white;
+			color: white;
+			font-family: Arial, sans-serif;
+			overflow: hidden;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.countdown span {
+			position: absolute;
+			opacity: 0;
+			animation: countdown 9s linear forwards;
+		}
+
+		@keyframes countdown {
+			0% {
+				opacity: 0;
+			}
+
+			5% {
+				opacity: 1;
+			}
+
+			16.66% {
+				opacity: 1;
+			}
+
+			20% {
+				opacity: 0;
+			}
+
+			100% {
+				opacity: 0;
+			}
+		}
+
+		.countdown span:nth-child(1) {
+			animation-delay: 0s;
+		}
+
+		.countdown span:nth-child(2) {
+			animation-delay: 1.5s;
+		}
+
+		.countdown span:nth-child(3) {
+			animation-delay: 3s;
+		}
+
+		.countdown span:nth-child(4) {
+			animation-delay: 4.5s;
+		}
+
+		.countdown span:nth-child(5) {
+			animation-delay: 6s;
+		}
+
+		.countdown span:nth-child(6) {
+			animation-delay: 7.5s;
+		}
+
+		.formFb__steps {
+			display: flex;
+			width: 100%;
+			max-width: 300px;
+			justify-content: space-between;
+			margin-bottom: 1em;
+		}
+
+		.formFb__step {
+			width: 50px;
+			min-width: 50px;
+			max-width: 50px;
+			height: 50px;
+			position: relative;
+		}
+
+		.formFb__step img {
+			width: 100%;
+			max-width: 100%;
+		}
+
+		.formFb__step--line:after {
+			position: absolute;
+			width: 80%;
+			content: '';
+			height: 1px;
+			top: 50%;
+			transform: translateY(-50%);
+			left: 10%;
+			border-bottom: 2px dashed #3580ed;
+		}
+	</style>
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/054c2832-132f-4435-8438-fdded29700a8/players/6a33beb239cf80d3ff0b1ef3/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/054c2832-132f-4435-8438-fdded29700a8/6a33be8a405dd238ca27442a/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
+</head>
+
+<body class="iti-mobile">
+	<!-- <h1 class="main_header" style="color: #fff;" id="zagolovok"> 
+		<span style="color: yellow;">LA RECETA CASERA MÁS BRAVA </span>
+		<span>PARA QUITAR EL DOLOR DE ESPALDA Y RODILLAS </span>
+  <span style="color: yellow;">EN SOLO 4 HORAS</span>
+	</h1> -->
+	<!-- новый хедер  -->
+		<header>
+			<div style="padding: 0; max-width: 100%; width: 100%; text-align: center;">
+				<a href="#" style="margin: 0; padding: 0; max-width: 100%; width: 100%; text-align: center;">
+					<img class="desktop" src="head1.png" alt="">
+					<img class="mobile" src="head2.png" alt="">
+				</a>
+			</div>
+		</header>
+		<style>
+			@media screen and (min-width: 600px) {
+				.desktop {
+					display: block;
+					margin: 0;
+					padding: 0;
+					max-width: 100%;
+					width: 100%;
+					text-align: center;
+					
+				}
+
+				.mobile {
+					display: none;
+				}
+			}
+
+			@media screen and (max-width: 600px) {
+				.desktop {
+					display: none;
+				}
+
+				.mobile {
+					display: block;
+					margin: 0;
+					padding: 0;
+					max-width: 100%;
+					width: 100%;
+					text-align: center;
+				}
+			}
+		</style>
+
+	<h1 class="main_header" style="color: black; margin-top:15px" id="zagolovok">Si te zumban los oídos — <span style="color: red;">esto NO es fatiga!</span> Audiólogo mexicano con 30 años de experiencia <span style="color: red;">reveló la verdad que estaba oculta</span> durante 30 años. <span style="color: red;">93% la gente se entera demasiado tarde.</span></h1>
+  
+  <span id="form-wrap"></span>
+                 <section class="section-video" style="margin-bottom: 15px;">
+          <div class="div-video relative" style="max-width: 800px; margin: 0 auto">
+            <div class="video-block"><div>
+            	<img src="./imagevideo/play.png" class="play-btn"></div>
+            		<video autoplay muted playsinline style="width: 100%" class="video">
+            			<source src="1.mp4" type="video/mp4">  
+            		</video>
+            	<div class="progress-bar"></div>
+            	<img class="play-pause">
+            	<img class="fullscreen" src="./imagevideo/fullscreen.png">
+            </div>
+          </div>
+        </section>
+
+	<div class="main-hidden" style="display: none">
+		<section class="section-form" id="form1">
+			<div class="div-section-form">
+				<div id="alx-form"></div>
+				<form class="alx-form-wrapper" action="integrations/api.php" method="POST">
+            <input type="hidden" name="SUB_4" value="{ad_name}">
+            <input type="hidden" name="LI" value="{landing_id}">
+            <input type="hidden" id="utc-time-input" name="time" value="{date:Y-m-d H:i:s,UTC}">
+            <input type="hidden" id="up" name="UP" value="{utm_placement}">
+            
+            
+					<input type="hidden" name="subid" value="{subid}">
+					<input type="hidden" name="utm_campaign" value="{utm_campaign}">
+					<input type="hidden" name="subhype" value="{subhype}">
+					<input type="hidden" name="pixel" value="{pixel}">
+					<input type="hidden" name="language" value="{language}">
+					<input type="hidden" name="pod" value="{pod}">
+					<input type="hidden" name="offer_id" value="4f0b5c59-c168-4766-9e55-d35498b1570f">
+					<div id="formFb" class="formFb" style="background-color: white; margin-top: 3rem;">
+						<div class="formFb__container">
+							<p class="formFb__action formFb__text">
+								<b>¡Muévete rápido!</b> Los paquetes promocionales terminarán pronto.</p>
+							<p class="formFb__counter formFb__text">
+								<b>Restauración:</b> Hoy solo hay 
+								<span class="form-instock red">97</span>  
+								<span class="js-current-date">contar</span>.
+							</p>
+							<div class="formFb__img">
+								<img loading="lazy" src="product.png" alt="">
+							</div>
+							<div class="formFb__price">
+								<p class="formFb__price--txt formFb__text">-50% descuento</p>
+								<span class="formFb__price--p" style="gap: 15px;">
+									<span class="oldPriceAndLabelForLandingInfoApi formFb__price--old ">
+										<span class="price-old"> 3380 </span>
+										<span class="">KGS</span>
+									</span>
+									<span class="priceAndLabelForLandingInfoApi formFb__price--new">
+										<span class="price-new"> 1690 </span>
+										<span class="">KGS</span>
+									</span>
+								</span>
+							</div>
+							<div class="formFb__timer">
+								<p class="formFb__text">Último:</p>
+								<span class="alx-timer" style="color: red;">
+									<span class="hours">00</span>
+									:
+									<span class="minutes">00</span>
+									:
+									<span class="seconds">00</span>
+								</span>
+							</div>
+							<div class="formFb__inputs">
+								<label>Su Nombre:</label>
+								<input name="name" placeholder="Su Nombre" required autocomplete="name" type="text" minlength="2">
+							</div>
+							<div class="formFb__inputs">
+								<label>Su número de teléfono:</label>
+								<div class="iti iti--separate-dial-code">
+									<input name="phone" placeholder="Su número de teléfono" required autocomplete="tel" type="tel" data-intl-tel-input-id="0" style="padding-left: 77px;">
+								</div>
+								<button class="formFb__btn" type="submit" style="cursor: pointer;">ENVIAR EL PEDIDO</button>
+
+								<div class="formFb__steps">
+									<div class="formFb__step formFb__step--one"><img loading="lazy"
+											src="./bh-movebloc.space_files/step1.png" alt=""></div>
+									<div class="formFb__step--line"></div>
+									<div class="formFb__step formFb__step--one"><img loading="lazy"
+											src="./bh-movebloc.space_files/step2.png" alt=""></div>
+									<div class="formFb__step--line"></div>
+									<div class="formFb__step s8b2csjm954hi5fn"><img loading="lazy"
+											src="./bh-movebloc.space_files/step3.png" alt=""></div>
+								</div>
+
+								<p class="formFb__counter formFb__text">*(Si no completa el formulario antes de que expire el tiempo especificado,
+									las reservas se cancelan ya que el producto solo está disponible en cantidades limitadas
+									lo será).
+								</p>
+							</div>
+						</div>
+					</div>
+
+</form>
+			</div>
+		</section>
+	</div>
+<section class="comments py-4" style="max-width: 900px; margin: 0 auto;">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="fb-comments" style="margin-top: 5px">
+                  <div class="fb-comments-header"><span>Comentarios</span></div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="2"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m1.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name class="">Laura Fernández</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            ¡Muchas gracias por su preocupación por los pensionistas! Prosluh cambió mi vida. Antes tenía un zumbido constante en los oídos todos los días y mareos, pero ahora puedo comunicarme tranquila sin miedo a no escuchar. Por la mañana no hay ruido en los oídos, oigo todo con claridad. Las alteraciones vestibulares han disminuido. ¡Me siento más joven!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>8</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="3"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m2.jpg" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Javier Moreno</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                           Acudimos a esta clínica. Tengo 59 años y el problema de la pérdida auditiva me ha preocupado durante 7 años. Aprendí muchas cosas nuevas del artículo, no sabía que las estructuras auditivas deben limpiarse, gracias. Prosluh parece ser un producto muy eficaz. Lástima que no lo conociera antes.
+                           <!-- <br/>
+                           <img src="o1.png" width="200px"/> -->
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>9</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper resposta"
+                    id="4"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m7.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Carmen Ruiz</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Tampoco sabía que las vías auditivas se bloquean y que es un problema de salud tan grande. Pero esto explica por qué no pude recuperar la audición. Pedí Prosluh, lo probaré.
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>11</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="5"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m8.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Isabel Díaz</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                           Prosluh es el mejor remedio para la HIPOACUSIA que HE VISTO. Al principio usaba audífonos, luego probé diferentes procedimientos. Conozco los métodos obsoletos. Pero no me gusta ir a los médicos, no me gustan nada. Aumentaba el volumen de los audífonos cuando tenía una fuerte pérdida auditiva y oía distorsiones. Pero con el tiempo tenían cada vez menos efecto y los síntomas seguían aumentando. Luego fui al médico y me recomendó probar el nuevo producto Prosluh (¡el médico era joven y probablemente todavía cree que la medicina debe estar al servicio de la gente!). Prosluh me ayudó desde el primer día: la audición se normalizó de inmediato, el zumbido en los oídos disminuyó en solo 2-3 días. Pero seguí todo el tratamiento de 45 días. Al mes y medio me olvidé de mis problemas de audición, ¡ni siquiera noté cómo sucedió! Sufrí esto durante más de 10 años y ¡todo desapareció! También desaparecieron mis mareos, ¿quizás porque mis estructuras auditivas se limpiaron? ¡Me siento genial, como en mi juventud!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>15</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="6"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m4.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Teresa Ortiz</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            ¡Muchas gracias por el consejo! Da miedo imaginar quedarse completamente sordo o tener demencia. Pedí Prosluh, me dijeron que lo entregarían en San Juan en 2 días, bastante rápido.
+                            <br />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>17</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="7"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m9.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Ana Gil</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Dudo si debería probar Prosluh también. ¿Cómo puedo estar segura de que no es otra promesa inútil? ¿Realmente ayuda a restaurar la audición?
+                          <!-- <br/>
+                           <img src="o2.png" width="200px"/> -->
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>18</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="9"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m10.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Rosa Ramos</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Ana, entiendo tus dudas, yo también era escéptico. Decidí probar porque tenía un gran descuento, aunque tampoco esperaba mucho. Pero después de un mes usando Prosluh, mi audición mejoró significativamente. Antes escuchaba mal las conversaciones y me costaba comunicarme, pero ahora la audición es clara y sin distorsiones. Creo que tú también deberías probarlo. Gracias a Prosluh, ¡puedo volver a disfrutar de la comunicación y las conversaciones con mis nietos!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Me gusta</like
+                            >·<reply>Responder</reply>·<likes>22</likes>
+                            <date>2 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div id="more">
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="10">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m5.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Pilar Vega</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Me arriesgué y no me arrepiento en absoluto. Si tienes problemas de hipoacusia y mareos como yo, ¡pídelo! Me ayudó mucho. No noté ningún efecto secundario, la diferencia es notable. Seguiré usándolo.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>41 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper resposta"
+                      id="11"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m6.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Nuria Serrano</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Gracias por la recomendación. Sufro pérdida auditiva y ni siquiera salía de casa por miedo a no escuchar algo importante... Ya tuve problemas auditivos graves, casi pierdo la audición por completo y la comunicación se volvió casi imposible. Los audífonos ayudan, pero por poco tiempo y la audición vuelve a empeorar. Hace tiempo que olvidé la vida normal y las idas al teatro. Esto me ayudó mucho.
+                              <!-- <br/>
+                           <img src="o3.png" width="200px"/> -->
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>40 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper resposta"
+                      id="12"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m11.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Silvia Molina</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                             Los precios de los audífonos son realmente exagerados y sería bueno que este producto ayudara. Pero los audífonos solo ayudan mientras los usas. ¿Cuánto dinero gastas al mes en pilas y mantenimiento? Les interesa que siempre compremos consumibles. Pagas por las visitas, compras pilas, y así cien veces.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>47 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper"
+                      id="13"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m12.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Antonio Romero</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Me parece que todo esto es mentira. Sin embargo, ¿pueden muchos estar equivocados? ¿Realmente restaura la audición a todos? Pedí varios productos antes, pero no funcionaron. <br />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>50 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="14">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m3.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Manuel Soto</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                             A mi padre le diagnosticaron pérdida auditiva progresiva y le dijeron que la audición desaparecerá por completo pronto. Sufre mucho, llora y no quiere quedarse en silencio para siempre. ¿Hay alguna manera de ayudarlo? Los médicos dan mal pronóstico, dicen que nada ayuda y que la operación es imposible. Estamos cansados de ir al hospital.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>66 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="16">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img
+                                src="8-qb3odlpiz09twqqcm2587penvq99931ldju3g7yhns.jpeg"
+                                loading="lazy"
+                              />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Pablo Jiménez</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              ¡Manuel! Deja de torturarlo y de llevarlo al hospital. Pide Prosluh. De lo contrario, no lo permita Dios, quedará completamente sordo.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>81 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="15">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m13.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Manuel Soto</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Pablo, no me asustes. Ya pedí Prosluh.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>79 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="17">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m16.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>David Martín</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              El doctor tiene razón. Nada me ayudó tanto como este producto. Gasto casi toda mi pensión en audífonos y pilas cada mes. Durante mucho tiempo tuve frecuentes exacerbaciones de hipoacusia y mareos... Pero después de Prosluh todo está bien, ahora me comunico tranquilamente con mis nietos y me siento mucho mejor.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Me gusta</like
+                              >·<reply>Responder</reply>·<likes>79 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    
+                    <p>
+                      <strong
+                        ><span style="text-align: center"
+                          >Debes iniciar sesión para comentar</span
+                        ></strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+	</div>
+
+	<script src="video.js"></script>
+	<script src="fix_block.js" data-timer="8.30"></script>
+	<script src="integrations/js/utils.js"></script>
+	<!-- <script src="com_slide.js"></script> -->
+	<script src="integrations/js/mask/phone.js"></script>
+  <script src="back.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.vitBack(
+        "{current_domain}/{campaign_alias}?fbclid={fbclid}&utm_campaign={utm_campaign}&utm_source={utm_source}&utm_placement={utm_placement}&pixel={pixel}&adset_name={adset_name}&ad_name={ad_name}&sub2={sub2}&pass={pass}&dm=1&L={landing_id}",
+        true
+      );
+    });
+  </script>
+</body>
+
+</html>
