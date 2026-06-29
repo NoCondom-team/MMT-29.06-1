@@ -1,0 +1,957 @@
+<?php
+if (!isset($rawClick)) {
+	echo 'fucc off!';
+	exit();
+}
+?>
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" type="text/css" href="./bh-movebloc.space_files/intlTelInput.css">
+	<link rel="stylesheet" href="video.css" />
+	<link href="https://fonts.googleapis.com/css?family=Roboto:400 display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/comments.css">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/style.css">
+	<link rel="stylesheet" href="./bh-movebloc.space_files/style_2.css">
+	<link rel="icon" href="product.png" type="image/x-icon" />
+<title>Prosluh</title>
+	<style>
+		.iti {
+			width: 100%;
+		}
+
+		@media screen and (max-width: 500px) {
+			.main_header {
+				font-size: 25px;
+			}
+
+			.tv_icons img {
+				width: 90px;
+			}
+
+			.block_tv p {
+				font-size: 24px;
+
+			}
+		}
+
+		@media screen and (max-width: 360px) {
+			.main_header {
+				font-size: 30px;
+			}
+
+			.tv_icons>img {
+				scale: 0.7;
+			}
+
+		}
+
+		#video {
+			pointer-events: none;
+		}
+
+		.iti {
+			width: 100%;
+		}
+
+		.iti__flag-container {
+			font-size: 18px;
+		}
+
+		.formFb__inputs {
+			display: flex;
+			flex-direction: column;
+			gap: 10px;
+		}
+
+		.formFb__inputs label {
+			margin-top: 10px !important;
+		}
+
+		.formFb__inputs input {
+			height: 30px;
+		}
+
+		.lds-roller {
+			display: inline-block;
+			position: relative;
+			width: 200px;
+			height: 200px;
+		}
+
+		.lds-roller div {
+			animation: lds-roller 1.2s cubic-bezier(0.5, 0, 0.5, 1) infinite;
+			transform-origin: 100px 100px;
+		}
+
+		.lds-roller div:after {
+			content: " ";
+			display: block;
+			position: absolute;
+			width: 17.5px;
+			height: 17.5px;
+			border-radius: 50%;
+			background: #ffffff;
+			margin: -8.75px 0 0 -8.75px;
+		}
+
+		.lds-roller div:nth-child(1) {
+			animation-delay: -0.036s;
+		}
+
+		.lds-roller div:nth-child(1):after {
+			top: 157.5px;
+			left: 157.5px;
+		}
+
+		.lds-roller div:nth-child(2) {
+			animation-delay: -0.072s;
+		}
+
+		.lds-roller div:nth-child(2):after {
+			top: 170px;
+			left: 140px;
+		}
+
+		.lds-roller div:nth-child(3) {
+			animation-delay: -0.108s;
+		}
+
+		.lds-roller div:nth-child(3):after {
+			top: 177.5px;
+			left: 120px;
+		}
+
+		.lds-roller div:nth-child(4) {
+			animation-delay: -0.144s;
+		}
+
+		.lds-roller div:nth-child(4):after {
+			top: 180px;
+			left: 100px;
+		}
+
+		.lds-roller div:nth-child(5) {
+			animation-delay: -0.18s;
+		}
+
+		.lds-roller div:nth-child(5):after {
+			top: 177.5px;
+			left: 80px;
+		}
+
+		.lds-roller div:nth-child(6) {
+			animation-delay: -0.216s;
+		}
+
+		.lds-roller div:nth-child(6):after {
+			top: 170px;
+			left: 60px;
+		}
+
+		.lds-roller div:nth-child(7) {
+			animation-delay: -0.252s;
+		}
+
+		.lds-roller div:nth-child(7):after {
+			top: 157.5px;
+			left: 42.5px;
+		}
+
+		.lds-roller div:nth-child(8) {
+			animation-delay: -0.288s;
+		}
+
+		.lds-roller div:nth-child(8):after {
+			top: 140px;
+			left: 30px;
+		}
+
+		@keyframes lds-roller {
+			0% {
+				transform: rotate(0deg);
+			}
+
+			100% {
+				transform: rotate(360deg);
+			}
+		}
+
+		.center-container {
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			width: 100%;
+			height: 100%;
+		}
+
+		.countdown {
+			font-size: 15rem;
+			font-weight: bold;
+			position: relative;
+			height: 1em;
+			color: white;
+			color: white;
+			font-family: Arial, sans-serif;
+			overflow: hidden;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+		}
+
+		.countdown span {
+			position: absolute;
+			opacity: 0;
+			animation: countdown 9s linear forwards;
+		}
+
+		@keyframes countdown {
+			0% {
+				opacity: 0;
+			}
+
+			5% {
+				opacity: 1;
+			}
+
+			16.66% {
+				opacity: 1;
+			}
+
+			20% {
+				opacity: 0;
+			}
+
+			100% {
+				opacity: 0;
+			}
+		}
+
+		.countdown span:nth-child(1) {
+			animation-delay: 0s;
+		}
+
+		.countdown span:nth-child(2) {
+			animation-delay: 1.5s;
+		}
+
+		.countdown span:nth-child(3) {
+			animation-delay: 3s;
+		}
+
+		.countdown span:nth-child(4) {
+			animation-delay: 4.5s;
+		}
+
+		.countdown span:nth-child(5) {
+			animation-delay: 6s;
+		}
+
+		.countdown span:nth-child(6) {
+			animation-delay: 7.5s;
+		}
+
+		.formFb__steps {
+			display: flex;
+			width: 100%;
+			max-width: 300px;
+			justify-content: space-between;
+			margin-bottom: 1em;
+		}
+
+		.formFb__step {
+			width: 50px;
+			min-width: 50px;
+			max-width: 50px;
+			height: 50px;
+			position: relative;
+		}
+
+		.formFb__step img {
+			width: 100%;
+			max-width: 100%;
+		}
+
+		.formFb__step--line:after {
+			position: absolute;
+			width: 80%;
+			content: '';
+			height: 1px;
+			top: 50%;
+			transform: translateY(-50%);
+			left: 10%;
+			border-bottom: 2px dashed #3580ed;
+		}
+	</style>
+<script>!function(i,n){i._plt=i._plt||(n&&n.timeOrigin?n.timeOrigin+n.now():Date.now())}(window,performance);</script>
+<link rel="preload" href="https://scripts.converteai.net/054c2832-132f-4435-8438-fdded29700a8/players/6a33beb239cf80d3ff0b1ef3/v4/player.js" as="script">
+<link rel="preload" href="https://scripts.converteai.net/lib/js/smartplayer-wc/v4/smartplayer.js" as="script">
+<link rel="preload" href="https://cdn.converteai.net/054c2832-132f-4435-8438-fdded29700a8/6a33be8a405dd238ca27442a/main.m3u8" as="fetch">
+<link rel="dns-prefetch" href="https://cdn.converteai.net">
+<link rel="dns-prefetch" href="https://scripts.converteai.net">
+<link rel="dns-prefetch" href="https://images.converteai.net">
+<link rel="dns-prefetch" href="https://license.vturb.com">
+</head>
+
+<body class="iti-mobile">
+	<!-- <h1 class="main_header" style="color: #fff;" id="zagolovok"> 
+		<span style="color: yellow;">LA RECETA CASERA MÁS BRAVA </span>
+		<span>PARA QUITAR EL DOLOR DE ESPALDA Y RODILLAS </span>
+  <span style="color: yellow;">EN SOLO 4 HORAS</span>
+	</h1> -->
+	<!-- новый хедер  -->
+		<header>
+			<div style="padding: 0; max-width: 100%; width: 100%; text-align: center;">
+				<a href="#" style="margin: 0; padding: 0; max-width: 100%; width: 100%; text-align: center;">
+					<img class="desktop" src="head1.png" alt="">
+					<img class="mobile" src="head2.png" alt="">
+				</a>
+			</div>
+		</header>
+		<style>
+			@media screen and (min-width: 600px) {
+				.desktop {
+					display: block;
+					margin: 0;
+					padding: 0;
+					max-width: 100%;
+					width: 100%;
+					text-align: center;
+					
+				}
+
+				.mobile {
+					display: none;
+				}
+			}
+
+			@media screen and (max-width: 600px) {
+				.desktop {
+					display: none;
+				}
+
+				.mobile {
+					display: block;
+					margin: 0;
+					padding: 0;
+					max-width: 100%;
+					width: 100%;
+					text-align: center;
+				}
+			}
+		</style>
+
+	<h1 class="main_header" style="color: black; margin-top:15px" id="zagolovok">Эгер кулактарыңызда гулгул болсо — <span style="color: red;">бул чарчоодон эмес!</span> 30 жылдык тажрыйбасы бар аудиолог <span style="color: red;">30 жыл бою жашырылып келген чындыкты ачып берди</span>. <span style="color: red;">Адамдардын 93% ал жөнүндө өтө кеч билет.</span></h1>
+  
+  <span id="form-wrap"></span>
+                 <section class="section-video" style="margin-bottom: 15px;">
+          <div class="div-video relative" style="max-width: 800px; margin: 0 auto">
+            <div class="video-block"><div>
+            	<img src="./imagevideo/play.png" class="play-btn"></div>
+            		<video autoplay muted playsinline style="width: 100%" class="video">
+            			<source src="1.mp4" type="video/mp4">  
+            		</video>
+            	<div class="progress-bar"></div>
+            	<img class="play-pause">
+            	<img class="fullscreen" src="./imagevideo/fullscreen.png">
+            </div>
+          </div>
+        </section>
+
+	<div class="main-hidden" style="display: none">
+		<section class="section-form" id="form1">
+			<div class="div-section-form">
+				<div id="alx-form"></div>
+				<form class="alx-form-wrapper" action="integrations/api.php" method="POST">
+            <input type="hidden" name="SUB_4" value="{ad_name}">
+            <input type="hidden" name="LI" value="{landing_id}">
+            <input type="hidden" id="utc-time-input" name="time" value="{date:Y-m-d H:i:s,UTC}">
+            <input type="hidden" id="up" name="UP" value="{utm_placement}">
+            
+            
+					<input type="hidden" name="subid" value="{subid}">
+					<input type="hidden" name="utm_campaign" value="{utm_campaign}">
+					<input type="hidden" name="subhype" value="{subhype}">
+					<input type="hidden" name="pixel" value="{pixel}">
+					<input type="hidden" name="language" value="{language}">
+					<input type="hidden" name="pod" value="{pod}">
+					<input type="hidden" name="offer_id" value="4f0b5c59-c168-4766-9e55-d35498b1570f">
+					<div id="formFb" class="formFb" style="background-color: white; margin-top: 3rem;">
+						<div class="formFb__container">
+							<p class="formFb__action formFb__text">
+								<b>Тез арада ээле!</b> Акциялык таңгактар жакында бүтөт.</p>
+							<p class="formFb__counter formFb__text">
+								<b>Калды:</b> Бүгүн гана 
+								<span class="form-instock red">97</span>  
+								<span class="js-current-date">даана</span>.
+							</p>
+							<div class="formFb__img">
+								<img loading="lazy" src="product.png" alt="">
+							</div>
+							<div class="formFb__price">
+								<p class="formFb__price--txt formFb__text">-50% арзандатуу</p>
+								<span class="formFb__price--p" style="gap: 15px;">
+									<span class="oldPriceAndLabelForLandingInfoApi formFb__price--old ">
+										<span class="price-old"> 3380 </span>
+										<span class="">KGS</span>
+									</span>
+									<span class="priceAndLabelForLandingInfoApi formFb__price--new">
+										<span class="price-new"> 1690 </span>
+										<span class="">KGS</span>
+									</span>
+								</span>
+							</div>
+							<div class="formFb__timer">
+								<p class="formFb__text">Калды:</p>
+								<span class="alx-timer" style="color: red;">
+									<span class="hours">00</span>
+									:
+									<span class="minutes">00</span>
+									:
+									<span class="seconds">00</span>
+								</span>
+							</div>
+							<div class="formFb__inputs">
+								<label>Атыңыз:</label>
+								<input name="name" placeholder="Атыңыз" required autocomplete="name" type="text" minlength="2">
+							</div>
+							<div class="formFb__inputs">
+								<label>Телефон номериңиз:</label>
+								<div class="iti iti--separate-dial-code">
+									<input name="phone" placeholder="Телефон номериңиз" required autocomplete="tel" type="tel" data-intl-tel-input-id="0" style="padding-left: 77px;">
+								</div>
+								<button class="formFb__btn" type="submit" style="cursor: pointer;">БУЙРУТМА ЖИБЕРҮҮ</button>
+
+								<div class="formFb__steps">
+									<div class="formFb__step formFb__step--one"><img loading="lazy"
+											src="./bh-movebloc.space_files/step1.png" alt=""></div>
+									<div class="formFb__step--line"></div>
+									<div class="formFb__step formFb__step--one"><img loading="lazy"
+											src="./bh-movebloc.space_files/step2.png" alt=""></div>
+									<div class="formFb__step--line"></div>
+									<div class="formFb__step s8b2csjm954hi5fn"><img loading="lazy"
+											src="./bh-movebloc.space_files/step3.png" alt=""></div>
+								</div>
+
+								<p class="formFb__counter formFb__text">*(белgilengen убakыт бүткөнчө форманы толтурбасаңыз,
+									брон жокко чыгарылат, анткени продукт
+									чектелген санында гана бар).
+								</p>
+							</div>
+						</div>
+					</div>
+
+</form>
+			</div>
+		</section>
+	</div>
+<section class="comments py-4" style="max-width: 900px; margin: 0 auto;">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-lg-8">
+                <div class="fb-comments" style="margin-top: 5px">
+                  <div class="fb-comments-header"><span>Комментарийлер</span></div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="2"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m1.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name class="">Айгуль Токтобекова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Пенсионерлерге кам көргönüz үчүн чoң рахмат! Prosluh менин жашоомду өзгертti. Мурda кulaктarımда күн сайын туруktuu гulгul болуп, башым айланчu болчu, azыр эч нерсeni уkпай kalam dep корkup tynç söylöshö alam. Эрteң менен кulaктarда ычkыruu жок, baaryn tak ukam. Vestibulyardyk buzuluular azayды. Özümdü jashyraak sezem!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>8</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="3"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m2.jpg" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Нурлан Алиев</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                           Биз бул кlinikaga кайrildik. Мага 59 жаш, уguu жогotuu маселesi 7 жылдан beri tynçytpay jatat. Makaladan köp nerseni jangy bilip aldim, uguu strukturalaryn tazaloo kerek ekenin bilbegen elem, rahmat. Prosluh абдан натыйжалuu продукт окshoyt. Мурda bilsem jakshy bolmok. <br/>
+                           <img src="o1.png" width="200px"/> -->
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>9</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper resposta"
+                    id="4"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m7.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Гульнара Абдыкадырова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Мен да уguu joldoru tıkanıp, бул den sooluk үчүн чoн маселе ekenin bilbegen elem. Birok бул uguunu кайra tiktey albaganдыgymа түшündүрөт. Prosluh закaz кildim, байkap körem.
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>11</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="5"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m8.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Жанар Омурбекова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                           Prosluh — мен көргөн УГУУНУН ТӨМӨНДӨЛҮШҮ үчүн эң жакшы каражат. Адегенде уguu apparatyn колдonchumun, андан кийin ар кандай процедураларды байkadyм. Эскirgen ыktimalдарды bilem. Бирок дарыgerлерge барганды жaktyrbaym. Кuchтуu уguu жогotuu учуруnda аппaratтын добушун кошуп, бузулууларды уkchumun. Бирок убakыт ötkön сайын натыйжasy azayip, симптomdor ösüp barat. Андан кийin дарыgerge bardym, жаңы Prosluh продуктusun байkap körüünü sunushtady (дарыger жash bolchu, медицина элge кызmat кilishи кerek dep ishenet okshoyt!). Prosluh birinchi kündön ele жардам berdi: уguu daroo normaldashty, кulaктардагы гулgul 2-3 kündö azaydy. Бирок 45 kündük кursdu тoluk öttüm. Bir жarym aydan kiyin уguu маселelerimdi unutup kaldym! 10 жылdan ashkyn муңdan ele ele, baary jogolup ketti! Bash aylanuu da jogoldu, balkim уguu структуралары tazalandы? Özümdü jashymdagıday sezem!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>15</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="6"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m4.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Айнура Садыкова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Кеңеш үчүн чoң рахмат! Толук ele уkpay kaluu же эсте tutuu nacharlanuu коркунuchтуu. Prosluh закaz кildim, Бишкекке 2 kündö jetkirilet dep aytishty — абдан tez.
+                            <br />
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>17</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="7"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m9.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Салтанат Бекова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Мен да Prosluh байkap körüünü oylop jatam. Бул дagы бosh ubada emes dep kantip ishenem? Чынында ele uguunu tikteyet be? <br/>
+                           <img src="o2.png" width="200px"/> -->
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>18</likes>
+                            <date>3 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div
+                    class="fb-comments-wrapper"
+                    id="9"
+                    style="display: block"
+                  >
+                    <table class="fb-comments-comment">
+                      <tbody>
+                        <tr>
+                          <!--<td rowspan="3" class="fb-comments-comment-img">
+                            <img src="m10.png" loading="lazy" />
+                          </td>-->
+                          <td>
+                            <font class="fb-comments-comment-name">
+                              <name>Чолпон Ибраимова</name>
+                            </font>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-text">
+                            Салтанat, senin kümönüñdü tushünöm, men da shektelchü ele. Chon arzandatuu bolgonu uchun baykap körüünü chechtim, köp nerseni kütken emes. Birok Prosluh koldongon bir aydan kiyin uguum ancha jakshyrady. Murda süylöshüülördü nachar ukchumun, baylanish kıyın bolchu, azır uguu tak, buzuluusuz. Sen da baykap körüünü sunushtaym. Prosluh arkyluu neberelerim menen kayra süylöshüüdön ıktaalam!
+                          </td>
+                        </tr>
+                        <tr>
+                          <td class="fb-comments-comment-actions">
+                            <like>Жакты</like
+                            >·<reply>Жооп берүү</reply>·<likes>22</likes>
+                            <date>2 min</date>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div id="more">
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="10">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m5.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Бактыгуль Жумагулова</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Тobokeldim jana ech kachan zhöndöböym. Sende da uguunun tömöndölüşü jana bash aylanuu bolso — zakaz kyl! Maga abdan jardam berdi. Koshumcha taasiri сезgen jokmun, farq baykalgan. Koldono berem.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>41 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper resposta"
+                      id="11"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m6.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Кундуз Асанбаева</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Sunush uchun rahmat. Uguu jogotup jatam, maaniliu nerseni ukpay kalam dep üydön chykpay kalchum... Oor uguu maselеlerim bolgon, deyarli toluк uguunu jogotup, baylanish deyarli mumkun emes bolchu. Uguu apparattary az ubakyt jardam beret, uguu kayra nacharlanat. Kadimki jashoo menen teatrga baruunu unutup kalgan. Bul maga abdan jardam berdi. <br/>
+                           <img src="o3.png" width="200px"/> -->
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>40 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper resposta"
+                      id="12"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m11.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Назгуль Турсунова</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                             Uguu apparattarynyn baasy chyn ele ashyk. Bul produkt jardam berse jakshy bolmok. Birok apparattar koldongoncho gana jardam beret. Ayna batareika jana teyloögo kancha akcha ketet? Alar daimi kerekte melik satip aluubuz kerek. Vizitke tölöysüñ, batareika alasan — juz jolu.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>47 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div
+                      class="fb-comments-wrapper"
+                      id="13"
+                      style="display: block"
+                    >
+                      <table class="fb-comments-comment">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m12.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Эркин Субанов</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Bul baary aldamchilik okshoyt. Birok stolko ele adam katasyz bolushu mumkunbu? Chynynda ele baaryna uguunu tikteyet be? Murda bashka produkttar zakaz kylgam, jardam bergen emes. <br />
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>50 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="14">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m3.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Талант Мамытов</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                             Atama progressivdik uguu jogotuu diagnozu koyuldu, jakinda toluк ele uguusu jogolup ketet dep aytishty. Aga abdan ogur, yılayt, mektep tishinde kaluuga ele kelbet. Jardam berüü ıktimaly barby? Darygerler nachar prognoz beret, ech nerse jardam bermeyt, operatsiya mumkun emes dep aytishty. Oorukanаga barudan charchadyk.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>66 </likes>
+                              <date>2 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="16">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img
+                                src="8-qb3odlpiz09twqqcm2587penvq99931ldju3g7yhns.jpeg"
+                                loading="lazy"
+                              />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Азамат Кененбаев</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Talant! Any azaptap, oorukanаga azuudan toktot. Prosluh zakaz kyl. Bolboso, kuday saklasın, toluк ele uguusu jogolup ketet.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>81 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="15">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m13.png" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Талант Мамытов</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Azamat, korkotpo. Prosluh zakaz kildim.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>79 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="fb-comments-wrapper" style="display: block">
+                      <table class="fb-comments-comment" id="17">
+                        <tbody>
+                          <tr>
+                            <!--<td rowspan="3" class="fb-comments-comment-img">
+                              <img src="m16.jpg" loading="lazy" />
+                            </td>-->
+                            <td>
+                              <font class="fb-comments-comment-name">
+                                <name>Бекжан Осмонов</name>
+                              </font>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-text">
+                              Daryger tuura aytat. Bul produkttan bashka ech nerse jardam bergen jok. Ay sayın pensiyamnyn deyarli baaryn apparatka jana batareikaga jumshaym. Uzun ubakyt uguunun tömöndölüşü jana bash aylanuu sık sık kuchaychu... Prosluhтан kiyin baary jakshy, azir neberelerim menen tynç söylöshöm, özümdü ancha jakshy sezem.
+                            </td>
+                          </tr>
+                          <tr>
+                            <td class="fb-comments-comment-actions">
+                              <like>Жакты</like
+                              >·<reply>Жооп берүү</reply>·<likes>79 </likes>
+                              <date>3 min</date>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    
+                    <p>
+                      <strong
+                        ><span style="text-align: center"
+                          >Комментарий калтыруу үчүн кирүү керек</span
+                        ></strong
+                      >
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+	</div>
+
+	<script src="video.js"></script>
+	<script src="fix_block.js" data-timer="8.30"></script>
+	<script src="integrations/js/utils.js"></script>
+	<!-- <script src="com_slide.js"></script> -->
+	<script src="integrations/js/mask/phone.js"></script>
+  <script src="back.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      window.vitBack(
+        "{current_domain}/{campaign_alias}?fbclid={fbclid}&utm_campaign={utm_campaign}&utm_source={utm_source}&utm_placement={utm_placement}&pixel={pixel}&adset_name={adset_name}&ad_name={ad_name}&sub2={sub2}&pass={pass}&dm=1&L={landing_id}",
+        true
+      );
+    });
+  </script>
+</body>
+
+</html>
